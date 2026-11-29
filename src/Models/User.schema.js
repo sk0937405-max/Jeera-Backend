@@ -41,8 +41,12 @@ const UserSchema = new Mongoose.Schema({
     required :true,
     trim : true
   },
-  organizationId : String,
-  teamId : String,
+  organizationId : {
+    type : mongoose.Schema.Types.ObjectId
+  },
+  teamId : {
+    type : mongoose.Schema.Types.ObjectId
+  },
   isActive : {
     type : Boolean,
     default : true
@@ -57,5 +61,5 @@ const User = mongoose.model("User",UserSchema)
 
 
 module.exports ={
-   User
+   User : User
 }

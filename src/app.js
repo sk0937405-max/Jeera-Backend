@@ -34,8 +34,3 @@ Mongoose.connect(process.env.DB_URL).then(()=>{
 })
 
 
-app.use((err , req,res,next)=>{
-  res.status(err.status).json({
-    message : err.message
-  })
-})
