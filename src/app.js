@@ -2,11 +2,12 @@ require("dotenv").config()
 const express = require("express")
 const { default: mongoose } = require("mongoose")
 const Mongoose = require("mongoose")
-const { AddUser } = require("./Utils/AddOwner")
+// const { AddUser } = require("./Utils/AddOwner")
 const cp = require("cookie-parser")
 const { UserRouter } = require("./Routes/UserAuth")
 const cors = require("cors")
 const {  OwnerRoute } = require("./Routes/Owner.routes")
+const { AdminRouter } = require("./Routes/Admin.route")
 
 
 const app = express()
@@ -15,6 +16,7 @@ app.use(express.json())
 app.use(cp())  
 app.use("/api/auth",UserRouter)
 app.use("/api/Owner",OwnerRoute)
+app.use("/api/admin",AdminRouter)
 
 
 

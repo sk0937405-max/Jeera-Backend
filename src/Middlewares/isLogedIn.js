@@ -3,10 +3,12 @@ const jwt = require("jsonwebtoken")
 const validator = require("validator")
 const { AppError } = require("../Utils/AppError")
 const {User} = require("../Models/User.schema")
+const{Organization} = require("../Models/Organization.schema")
+
 
 const isLogedIn =async (req,res,next)=>{
   const token = req.cookies.token
-  console.log(token)
+  // console.log(token)
 
   if(!token){
     throw new AppError(400 ,"Please Loged In")
@@ -16,8 +18,8 @@ const isLogedIn =async (req,res,next)=>{
   }
 
   const originalObject = jwt.verify(token,process.env.JWT_SECRET)
-  console.log(originalObject)
-  const foundUser = await User.findById(originalObject.id)
+  // console.log(originalObject)
+  const foundUser = await User.findById(originalObject.id).populate("organizationId")
 
   if(!foundUser){
     throw new AppError(404 , "User Not Found")
