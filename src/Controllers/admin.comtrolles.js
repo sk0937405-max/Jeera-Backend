@@ -11,11 +11,13 @@ const createTeam =async(req,res)=>{
   if(!name.trim() || name.trim().length >50){
     throw new AppError(400 , "Invaild Name")
   }
+  console.log(req.user._id)
   const createTeam = await Team.create({
     name ,
     adminId :req.user._id,
     OrganizationId : req.user.organizationId._id
   })
+  console.log(createTeam)
   // console.log(req.user.organizationId._id)
   res.status(201).json({
     message : "team created",
