@@ -1,53 +1,42 @@
-
-import axios from 'axios'
-import React, { useEffect } from 'react'
-import { useDispatch, useSelector } from 'react-redux'
-import { Navigate, Outlet, useNavigate } from 'react-router-dom'
-import { AddUserData } from '../Utils/Redux/UserSlice'
-import Loading from './Loading'
-
+import { useEffect, useState } from "react"
+import { useDispatch, useSelector } from "react-redux"
+import { Navigate, Outlet } from "react-router-dom"
+import api from "../Utils/api"
+import { addUserData } from "../Utils/redux/userSlice"
+import Loading from "./Loading"
 
 
-const ProtectedRoute = () => {
-   const dispatch = useDispatch()
-   const nav = useNavigate()
-  //  const userLoggedIn = false
-  const userData = useSelector(store=>store.user)
-  
-  // useEffect(()=>{
-  //   axios.get(import.meta.env.VITE_BACKEND_URL + "/api/auth/me",{withCredentials : true})
-  //   .then((res)=>{
-  //     dispatch(AddUserData(res.data.data))
-  //   }).catch(()=>{
-  //     nav("/login")
-  //   })
+const ProtectedRoutes = () => {
 
-  // },[])
+    const userData = useSelector(store => store.user)
+    const dispatch = useDispatch()
+    const [failed, setFailed] = useState(false)
 
-  useEffect(() => {
-  axios.get(
-    import.meta.env.VITE_BACKEND_URL + "/api/auth/me",
-    { withCredentials: true }
-  )
-  .then((res) => {
-    console.log("API SUCCESS:", res.data)
-    dispatch(AddUserData(res.data.data))
-    console.log("USER DISPATCHED:", res.data.data)
-  })
-  .catch((err) => {
-    console.log("API ERROR:", err)
-    nav("/login")
-  })
-}, [dispatch, nav])
-  
-  if(!userData){
-    return <Loading />
-  }
+    useEffect(() => {
+        if(userData) return
 
-  
+        api.get("/api/auth/me")
+        .then((res) => {
+            dispatch(addUserData(res.data.data))
+        })
+        .catch(() => {
+            setFailed(true)
+        })
+    }, [userData, dispatch])
 
 
-  return  <Outlet /> 
+    if(failed)
+    {
+        return <Navigate to="/login" replace />
+    }
+
+    if(!userData)
+    {
+        return <Loading />
+    }
+
+    return <Outlet />
+
 }
 
-export default ProtectedRoute
+export default ProtectedRoutes

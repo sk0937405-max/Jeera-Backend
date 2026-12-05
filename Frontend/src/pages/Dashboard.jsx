@@ -1,18 +1,19 @@
+import { useSelector } from "react-redux";
+import OwnerDashboard from "../Components/Dashboard/OwnerDashboard";
+import AdminDashboard from "../Components/Dashboard/AdminDashboard";
+import EmployeeDashboard from "../Components/Dashboard/EmployeeDashboard";
 
-import {useSelector} from "react-redux"
-import OwnerDashboard from "../Dashboard/OwnerDashboard"
-import AdminDashboard from "../Dashboard/AdimnDashboard"
+const dashboards = {
+  owner: OwnerDashboard,
+  admin: AdminDashboard,
+  employee: EmployeeDashboard,
+};
+
 const Dashboard = () => {
-  const user = useSelector(store => store.user)
-  // console.log(user)
-  // return user.role == "owner"?<OwnerDashboard /> : <h1>DEMO</h1>
+  const user = useSelector((store) => store.user);
+  const RoleDashboard = dashboards[user.role];
 
-  if(user.role == "owner"){
-    return <OwnerDashboard />
-  }
-  if(user.role == "admin"){
-    return <AdminDashboard />
-  }
-}
+  return RoleDashboard ? <RoleDashboard /> : null;
+};
 
-export default Dashboard
+export default Dashboard;
