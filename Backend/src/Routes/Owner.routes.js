@@ -1,32 +1,55 @@
 const express = require("express")
-const { isLogedIn } = require("../Middlewares/isLogedIn")
+const { isLoggedIn } = require("../Middlewares/isLoggedIn")
 const { authorize } = require("../Middlewares/authorize")
-const { createOrg, getAllOrg, getOrgByID, deleteOrg, editOrg, createAdmins, getAllAdmin, getAdminByID, activateAdmin, deactivateAdmin } = require("../Controllers/owner.controllers")
+
+const
+{ 
+    createOrg, 
+    getAllOrgs, 
+    getOrgsById, 
+    deleteOrg, 
+    updateOrg, 
+    createAdmin, 
+    getAllAdmins, 
+    getAdminById,
+    activateAdmin,
+    deactivateAdmin
+    
+} = require('../Controllers/owner.controller')
+const router = express.Router()
 
 
 
-const routes = express.Router()
 /*
-  - Owner APIs For Orgs
+*
+*
+    Owner APIs for Orgs
+* 
+* 
 */
 
-routes.post("/" ,isLogedIn,authorize("owner") ,createOrg)
-routes.get("/",isLogedIn , authorize("owner") ,getAllOrg )
-routes.get("/:id" , isLogedIn , authorize("owner"),getOrgByID )
-routes.delete("/:id" , isLogedIn , authorize("owner") , deleteOrg )
-routes.patch("/:id" , isLogedIn , authorize("owner") , editOrg )
+router.post("/", isLoggedIn, authorize("owner"), createOrg)
+router.get("/", isLoggedIn, authorize("owner"), getAllOrgs)
+router.get("/:id", isLoggedIn, authorize("owner"), getOrgsById)
+router.delete("/:id", isLoggedIn, authorize("owner"), deleteOrg)
+router.patch("/:id", isLoggedIn, authorize("owner"), updateOrg)
+
 
 /*
-  - Owner APIs For Admin
+  - Owner APIs for Admin
+  - Owner APIs for Admin
+  - Owner APIs for Admin
+  - Owner APIs for Admin
+  - Owner APIs for Admin
 */
 
-routes.post("/organization/:id/admin" , isLogedIn , authorize("owner") , createAdmins)
-routes.get("/organization/:id/admin" , isLogedIn , authorize("owner") ,getAllAdmin)
-routes.get("/admin/:id/" , isLogedIn , authorize("owner") ,getAdminByID)
-routes.patch("/admin/:id/" , isLogedIn , authorize("owner") ,activateAdmin)
-routes.delete("/admin/:id/" , isLogedIn , authorize("owner") ,deactivateAdmin)
+router.post("/organization/:id/admin", isLoggedIn, authorize("owner"), createAdmin)
+router.get("/organization/:id/admin", isLoggedIn, authorize("owner"), getAllAdmins)
+router.get("/admin/:id", isLoggedIn, authorize("owner"), getAdminById)
+router.patch("/admin/:id", isLoggedIn, authorize("owner"), activateAdmin)
+router.delete("/admin/:id", isLoggedIn, authorize("owner"), deactivateAdmin)
 
 
-
-
-module.exports = {OwnerRoute : routes}
+module.exports = {
+    OwnerRouter : router
+}

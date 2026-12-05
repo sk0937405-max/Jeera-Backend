@@ -1,66 +1,69 @@
-const { default: mongoose } = require("mongoose")
-const Mongoose = require("mongoose")
+const mongoose = require("mongoose")
 const validator = require("validator")
-const { default: isEmail } = require("validator/lib/isEmail")
 
-
-
-const UserSchema = new Mongoose.Schema({
-  name :{
-    type : String,
-    required : true,
-    trim : true,
-    minLength : 2,
-    maxLength : 30,
-    immutable :true,
-    unique:true
-  },
-  password :{
-    type : String,
-    required :true
-  },
-  email : {
-    type: String,
-    validate : {
-      message : "{VALUE} is not a valid email",
-      validator : (info)=>{
-        return validator.isEmail(info)
-      }
+const UserSchema = new mongoose.Schema({
+    name : {
+        type : String,
+        required : true, 
+        trim : true,
+        minLength : 2,
+        maxLength : 20,
+        immutable : true
     },
-    required : true,
-    immutable : true,
-    trim : true,
-    unique : true
-  },
-  role : {
-    type : String,
-    enum : {
-      values : ["admin","owner","employee"],
-      message : "{VALUE} is not a valid role"
+    password : {
+        type : String,
+        required : true
     },
-    required :true,
-    trim : true
-  },
-  organizationId : {
-    type : mongoose.Schema.Types.ObjectId,
-    ref : "organization"
-  },
-  teamId : {
-    type : mongoose.Schema.Types.ObjectId
-  },
-  isActive : {
-    type : Boolean,
-    default : true
-  }
-},{
-  timestamps : true
+    email : {
+        type : String,
+        validate : {
+            message : "{VALUE} is not a valid email!",
+            validator : (info) => {
+                return validator.isEmail(info)
+            }
+        },
+        required : true,
+        immutable : true,
+        unique : true,
+        trim : true
+    },
+    role : {
+        type : String,
+        enum : {
+            values : ["owner", "admin", "employee"],
+            message : "{VALUE} is not a valid role"
+        },
+        required : true,
+        trim : true
+    },
+    organizationId : {
+        type : mongoose.Schema.Types.ObjectId,
+        ref : "organization"
+    },
+    teamdId : {
+        type : mongoose.Schema.Types.ObjectId
+    },
 
+    isActive : {
+        type : Boolean,
+        default : true
+    }
+
+}, {
+    timestamps : true,
+    toJSON : {
+        // never send password hashes to the client
+        transform : (doc, ret) => {
+            delete ret.password
+            return ret
+        }
+    }
 })
 
 
-const User = mongoose.model("User",UserSchema)
+const User = mongoose.model("User", UserSchema)
 
 
-module.exports ={
-   User : User
+module.exports = {
+    User
 }

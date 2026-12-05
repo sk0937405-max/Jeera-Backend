@@ -1,33 +1,43 @@
-const mongoose = require("mongoose")
-// const { Organization } = require("./Organization.schema"
+const mongoose = require("mongoose");
 
-const teamSchema = new mongoose.Schema({
-  name : {
-    type : String,
-    required : true,
-    trim : true,
-    maxLength : 50
+const teamSchema = new mongoose.Schema(
+  {
+    name: {
+      type: String,
+      required: true,
+      trim: true,
+      maxLength : 50,
+    },
+
+    organizationId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "organization",
+      required: true,
+      immutable : true
+
+    },
+
+    adminId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
+      immutable : true
+    },
+    isActive : {
+      type : Boolean,
+      default : true
+    }
   },
-  OrganizationId : {
-    type : mongoose.Schema.Types.ObjectId,
-    ref : "Organization",
-    required : true,
-    immutable  : true
-  },
-  adminId : {
-    type : mongoose.Schema.Types.ObjectId,
-    ref : "User",
-    required : true,
-    immutable : true
-  },
-  isActive : {
-    type : Boolean,
-    default : true
+  {
+    timestamps: true,
   }
+);
 
-},{timestamps : true})
+teamSchema.index(
+  { organizationId: 1, name: 1 },
+  { unique: true }
+);
 
-teamSchema.index({OrganizationId : 1 ,name : 1},{unique : true})
-const Team = mongoose.model("Team" , teamSchema)
+const Team = mongoose.model("Team", teamSchema);
 
-module.exports = {Team}
+module.exports = { Team };
